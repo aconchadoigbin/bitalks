@@ -1,0 +1,4 @@
+{
+  "imagens": { "neutra": "neutra.png", "falando": "falando.png", "feliz": "feliz.png", "euforica": "euforica.png", "brava": "brava.png", "debochada": "debochada.png", "entediada": "entediada.png" },
+  "substituto": { "neutra": "OI.", "falando": "ESCUTA", "feliz": "AÊ!", "euforica": "AAAA!", "brava": "?!", "debochada": "SEI...", "entediada": "ZZZ" }
+}
