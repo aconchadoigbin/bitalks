@@ -26,7 +26,7 @@ export function criarPalco({ compacto = false } = {}) {
       const arquivo = visual.imagens[h] ?? visual.imagens.neutra;
       imagem.hidden = !arquivo;
       cara.hidden = espera.hidden = Boolean(arquivo);
-      if (arquivo) imagem.style.backgroundImage = `url("${new URL(`../../assets/bituca/${arquivo}`, import.meta.url)}")`;
+      if (arquivo) imagem.style.backgroundImage = `url("${globalThis.BITALKS?.imagens[arquivo] ?? new URL(`../../assets/bituca/${arquivo}`, import.meta.url)}")`;
       retrato.classList.toggle('vazio', !arquivo);
       cara.textContent = visual.substituto[h] ?? '';
       retrato.setAttribute('aria-label', arquivo ? DESCRICAO[h] : 'Espaço da foto da Bituca');

@@ -87,7 +87,7 @@ async function iniciar() {
     console.error(e);
     raiz.replaceChildren(el('main', { class: 'miolo' }, el('h1', {}, 'Não consegui carregar as aulas'),
       el('p', {}, location.protocol === 'file:'
-        ? 'O BiTalks precisa de um servidor. Abra pelo GitHub Pages ou siga o “Testar no computador” do README.'
+        ? 'Este é o código do projeto. Para usar, abra o arquivo BiTalks.html.'
         : 'Confira sua internet e recarregue a página.')));
   }
 }

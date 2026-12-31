@@ -2,5 +2,10 @@
   "name": "bitalks",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test testes/*.test.js", "start": "python3 -m http.server 8080" }
+  "scripts": {
+    "gerar": "node ferramentas/gerar-arquivo.js",
+    "test": "node --test testes/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": { "esbuild": "0.25.0" }
 }

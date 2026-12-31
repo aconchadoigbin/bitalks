@@ -1,5 +1,8 @@
 // Único lugar que sabe onde o conteúdo mora.
+// No arquivo único (BiTalks.html) o conteúdo já vem embutido, porque ali não há fetch.
 const buscar = async (caminho) => {
+  const embutido = globalThis.BITALKS?.dados[caminho];
+  if (embutido) return embutido;
   const r = await fetch(new URL(`../dados/${caminho}`, import.meta.url));
   if (!r.ok) throw new Error(`Não achei dados/${caminho}`);
   return r.json();

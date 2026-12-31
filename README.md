@@ -2,20 +2,15 @@
 
 Espanhol do México com a Bituca, a professora mais desbocada do ramo. HTML, CSS e JavaScript puro, sem servidor próprio nem banco de dados.
 
-## Publicar no GitHub Pages
+## Usar
 
-1. Crie um repositório e envie o conteúdo desta pasta, com `index.html` na raiz.
-2. No repositório, abra **Settings > Pages**.
-3. Em **Source**, escolha **Deploy from a branch**, depois `main` e `/ (root)`, e salve.
-4. Em alguns minutos o endereço aparece nessa mesma página.
+Abra `BiTalks.html` com dois cliques. É um arquivo só, com aulas, imagens e fontes dentro. Não precisa de site, servidor nem instalação.
 
-O microfone exige HTTPS, que o GitHub Pages já oferece.
+## Alterar
 
-## Testar no computador
+Mexa nos arquivos do projeto e gere o arquivo de novo: `npm install` na primeira vez e depois `npm run gerar`. Os testes rodam com `npm test`: use sempre que mexer em `dados/`. Precisa de Node 22 ou mais novo.
 
-Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia a leitura das aulas. Dentro da pasta, rode `python3 -m http.server 8080` e abra `http://localhost:8080`.
-
-Testes, com Node 22 ou mais novo: `npm test`. Rode sempre que mexer em `dados/`: eles acham id repetido, resposta impossível e campo faltando.
+Abrir o `index.html` direto não funciona: ele é a versão de desenvolvimento e precisa de `npm start`.
 
 ## Onde fica cada coisa
 
@@ -61,5 +56,4 @@ Ela é desenhada por código em `ferramentas/desenhar-bituca.py`. Cores, poses e
 
 - A voz é a do aparelho e muda de um para outro. Falta a de espanhol? Instale nas configurações de texto para fala do sistema.
 - O reconhecimento de fala não existe em todos os navegadores. Sem ele, dá para responder escrevendo ou tocando. Alguns navegadores enviam o áudio ao Google ou à Apple para transcrever.
-- O progresso fica só no navegador usado. O backup está em Ajustes.
-- As fontes vêm do Google Fonts. Sem internet, entram as do sistema.
+- O progresso fica no navegador usado e pode se perder se o arquivo mudar de pasta. O backup está em Ajustes.
