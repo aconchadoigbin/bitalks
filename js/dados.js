@@ -23,7 +23,11 @@ export async function carregarIdioma(idioma) {
       aulas.set(a.id, { ...a, nivel: n.id });
       for (const e of a.exercicios) exercicios.set(e.id, { ...e, aulaId: a.id });
     }
-    cache.set(idioma.id, { idioma, niveis, aulas, exercicios });
+    const indice = idioma.audios ? await buscar(idioma.audios).catch(() => ({})) : {};
+    // O arquivo único não carrega os áudios dentro: busca na internet e, sem ela, usa a voz do aparelho.
+    const pasta = globalThis.BITALKS?.audios ?? new URL('../assets/audio/', import.meta.url).href;
+    const gravacoes = { idioma, indice, pasta: `${pasta}${idioma.id}/` };
+    cache.set(idioma.id, { idioma, niveis, aulas, exercicios, gravacoes });
   }
   return cache.get(idioma.id);
 }

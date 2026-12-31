@@ -52,8 +52,18 @@ Acrescente um item em `exercicios` no arquivo do nível. O `id` precisa ser úni
 
 Ela é desenhada por código em `ferramentas/desenhar-bituca.py`. Cores, poses e expressões ficam lá, e o comando `python3 ferramentas/desenhar-bituca.py` refaz as imagens (precisa de Pillow e numpy). Também dá para editar os PNGs em um programa de pixel art: cada um é uma tira de 4 quadros de 64 × 72, na ordem normal, piscando, boca entreaberta e boca aberta. `dados/bituca-visual.json` diz qual arquivo vale para cada humor.
 
+## Vozes
+
+O espanhol é gravado em `assets/audio/es/`, com voz sintética livre (Kokoro, licença Apache 2.0). `dados/es/audio.json` liga cada texto ao arquivo. Depois de mudar ou criar exercícios:
+
+1. `node ferramentas/listar-falas.js es > lista.json`
+2. `python3 ferramentas/gravar-vozes.py lista.json PASTA_DOS_MODELOS`, que grava só o que falta
+3. `node ferramentas/listar-falas.js es --indice`
+
+Texto sem gravação sai na voz do aparelho. Palavra em espanhol entre aspas “assim”, no meio de uma fala em português, usa a gravação.
+
 ## Limites conhecidos
 
-- A voz é a do aparelho e muda de um para outro. Falta a de espanhol? Instale nas configurações de texto para fala do sistema.
+- O português sai na voz do aparelho e muda de um para outro.
 - O reconhecimento de fala não existe em todos os navegadores. Sem ele, dá para responder escrevendo ou tocando. Alguns navegadores enviam o áudio ao Google ou à Apple para transcrever.
 - O progresso fica no navegador usado e pode se perder se o arquivo mudar de pasta. O backup está em Ajustes.

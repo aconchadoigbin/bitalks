@@ -13,8 +13,7 @@ export function telaAjustes(app) {
   const chave = (c, titulo, nota) => el('label', { class: 'chave' }, el('span', {}, el('b', {}, titulo), el('small', {}, nota)),
     el('input', { type: 'checkbox', id: `aj-${c}`, checked: a[c], onchange: (e) => mudar(c, e.target.checked) }));
   const saida = el('span', {}, `${a.velocidade.toFixed(1).replace('.', ',')}×`);
-  const teste = legenda('¡Órale! Así sueno yo.', { idioma: curso.idioma, tag: 'p' });
-  const temEspanhol = fala.vozDisponivel(curso.idioma.vozes);
+  const teste = legenda('¡Órale, vamos!', { idioma: curso.idioma, tag: 'p' });
 
   const texto = el('textarea', { id: 'backup', rows: 4, spellcheck: false, placeholder: 'Cole aqui um backup para restaurar' });
   const recado = el('p', { class: 'aviso', role: 'status' });
@@ -33,7 +32,7 @@ export function telaAjustes(app) {
           oninput: (e) => { mudar('velocidade', +e.target.value); saida.textContent = `${a.velocidade.toFixed(1).replace('.', ',')}×`; } })),
       teste.no,
       el('button', { class: 'botao', type: 'button', onclick: () => fala.falar([teste]) }, 'Testar a voz'),
-      !temEspanhol && el('p', { class: 'apoio' }, `Não encontrei uma voz em ${curso.idioma.nome} neste aparelho. Instale uma nas configurações de texto para fala do sistema.`),
+      el('p', { class: 'apoio' }, `O ${curso.idioma.nome} usa voz gravada, igual em qualquer aparelho. O português sai na voz do seu aparelho.`),
       el('p', { class: 'apoio' }, mic.disponivel()
         ? 'Microfone: disponível. Dependendo do navegador, sua fala é enviada ao Google ou à Apple para virar texto. O BiTalks não guarda áudio.'
         : 'Microfone: este navegador não reconhece fala. Responda escrevendo ou tocando.'),

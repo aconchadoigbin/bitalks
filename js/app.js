@@ -28,6 +28,7 @@ const app = {
   async abrirCurso() {
     const idioma = app.idiomas.find((i) => i.id === app.estado.idioma) ?? app.idiomas[0];
     app.curso = await carregarIdioma(idioma);
+    fala.definirGravacoes(app.curso.gravacoes);
     // Se o conteúdo mudou desde a última visita, a sessão antiga pode não existir mais.
     const s = app.estado.sessao;
     if (s && (s.idioma !== idioma.id || s.i >= s.ids.length || s.ids.some((id) => !app.curso.exercicios.has(id)))) { app.estado.sessao = null; app.salvar(); }

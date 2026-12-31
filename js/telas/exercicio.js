@@ -98,6 +98,7 @@ export function telaExercicio(app) {
       const estrangeira = tipo.idiomaVoz ? idioma : null;
       const frase = ex.tipo === 'completar' ? ex.frase.replace('___', r.certo && !r.aviso ? resposta : r.correta) : r.correta;
       const certa = legenda(frase, { idioma: estrangeira });
+      fala.preparar([certa]);
       const marcas = !r.certo && resposta && ex.tipo !== 'escolha'
         ? comparar(resposta, r.correta, idioma.id).flatMap((p) => [p.ok ? p.texto : el('mark', {}, p.texto), ' ']) : resposta;
       const continuar = el('button', { class: 'botao forte', type: 'button', onclick: seguir }, sessao.i < sessao.ids.length ? 'Continuar' : 'Ver o estrago');
@@ -132,6 +133,7 @@ export function telaExercicio(app) {
     }
 
     palco.balao(...tipo.balao);
+    fala.preparar(tipo.trechos);
     tela.replaceChildren(topo, palco.no, area, pe);
     tocar();
   }

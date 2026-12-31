@@ -6,6 +6,7 @@
     "variante": "México",
     "vozes": ["es-MX", "es-US", "es-419", "es"],
     "reconhecimento": "es-MX",
+    "audios": "es/audio.json",
     "niveis": [
       { "id": "iniciante", "nome": "Iniciante", "resumo": "Para quem acha que é só botar “-ción” no fim.", "arquivo": "es/iniciante.json" },
       { "id": "intermediario", "nome": "Intermediário", "resumo": "Para quem já pede taco sem apontar.", "arquivo": "es/intermediario.json" },

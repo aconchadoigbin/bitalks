@@ -10,6 +10,7 @@ const json = (p) => JSON.parse(texto(`dados/${p}`));
 
 const dados = {};
 for (const p of ['idiomas.json', 'bituca-falas.json', 'bituca-visual.json']) dados[p] = json(p);
+for (const i of dados['idiomas.json']) { if (i.audios) dados[i.audios] = json(i.audios); }
 for (const i of dados['idiomas.json']) for (const n of i.niveis) dados[n.arquivo] = json(n.arquivo);
 const imagens = Object.fromEntries(readdirSync(`${raiz}assets/bituca`).filter((f) => f.endsWith('.png')).map((f) => [f, embutir(`assets/bituca/${f}`, 'image/png')]));
 
@@ -24,7 +25,7 @@ let html = texto('index.html')
     `<style>\n${texto(p).replace(/url\(\.\.\/(assets\/fontes\/[^)]+)\)/g, (_m, f) => `url(${embutir(f, 'font/woff2')})`)}</style>`)
   .replaceAll('assets/bituca/icone.png', () => imagens['icone.png'])
   .replace('<script type="module" src="js/app.js"></script>', () =>
-    `<script>globalThis.BITALKS=${JSON.stringify({ dados, imagens }).replace(/</g, '\\u003c')};</script>\n<script>\n${seguro(outputFiles[0].text)}</script>`);
+    `<script>globalThis.BITALKS=${JSON.stringify({ dados, imagens, audios: 'https://cdn.jsdelivr.net/gh/aconchadoigbin/bitalks@app/assets/audio/' }).replace(/</g, '\\u003c')};</script>\n<script>\n${seguro(outputFiles[0].text)}</script>`);
 
 const fora = html.match(/(?:src|href)="(?!data:|#)[^"]+"/g);
 if (fora) throw new Error(`Ficou dependência de fora: ${fora}`);
